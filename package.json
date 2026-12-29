@@ -1,0 +1,11 @@
+{
+  "name": "kala-video-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first video delivery quality checks for editors and creators",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "kala-video": "./cli.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

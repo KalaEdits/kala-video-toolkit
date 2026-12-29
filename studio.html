@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Kala Delivery QC Studio</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#eeeef7;background:#0b0b10;--line:#292933;--muted:#a1a1b3;--accent:#a88cff;--panel:#14141e;--pass:#72e4b5;--warn:#ffcc80;--fail:#ff8a96}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;color:inherit;background:#201f2b;padding:10px 14px;transition:background .12s}button:hover{background:#373447}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.primary{background:#aa91ff;color:#151025;border-color:#aa91ff;font-weight:700}.primary:hover{background:#c1aeff}.app{max-width:1440px;margin:auto;padding:26px 40px 44px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.mark{background:#a88cff;color:#101019;border-radius:11px;padding:10px 14px;font-weight:900;letter-spacing:-1px;font-size:20px}.brand strong{display:block;font-size:15px}.brand small,.muted,small{color:var(--muted)}.local{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--pass)}.local:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pass)}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:32px 0 23px}.hero h1{font-size:clamp(29px,4vw,46px);line-height:1.1;letter-spacing:-1.7px;margin:0 0 10px}.hero p{margin:0;color:var(--muted);max-width:600px;line-height:1.5}.actions{display:flex;gap:9px;flex-wrap:wrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}.settings{padding:16px 20px;display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:16px;margin-bottom:16px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}input,select{border:1px solid var(--line);background:#101019;color:inherit;border-radius:8px;padding:11px 12px;width:100%}.zone{display:flex;flex-direction:column;align-items:center;text-align:center;border:1px dashed #65558e;background:#14121f;border-radius:14px;padding:31px 15px;gap:10px;margin-bottom:18px}.zone.over{background:#292043;border-color:#c0aaff}.zone .icon{border:1px solid #524474;border-radius:12px;padding:12px;color:#c9b7ff}.zone strong{font-size:18px}.zone small{max-width:540px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}.stat{padding:17px 20px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:29px;margin-top:5px;font-variant-numeric:tabular-nums}.stat .good{color:var(--pass)}.stat .attention{color:var(--warn)}.stat .bad{color:var(--fail)}.tablehead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 11px}.tablehead h2{font-size:18px;margin:0}.filters{display:flex;gap:5px;flex-wrap:wrap}.filters button{font-size:12px;padding:7px 10px;background:transparent}.filters button.active{background:#2c2542;border-color:#65568a;color:#e0d4ff}.tablewrap{overflow:auto}.table{border-collapse:collapse;width:100%;text-align:left;min-width:785px}.table th{font-weight:500;text-transform:uppercase;font-size:10px;letter-spacing:.07em;color:var(--muted);padding:13px 15px;border-bottom:1px solid var(--line);white-space:nowrap}.table td{padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}.table tr:last-child td{border-bottom:0}.file{display:flex;align-items:center;gap:12px;min-width:210px}.thumb{width:65px;height:45px;object-fit:cover;border-radius:6px;background:#272435;flex-shrink:0}.filename{font-weight:650;max-width:220px;overflow-wrap:anywhere;display:block}.sub{color:var(--muted);font-size:11px;margin-top:3px}.pill{display:inline-block;font-weight:700;border-radius:8px;padding:5px 8px;font-size:11px;white-space:nowrap}.pass{color:var(--pass);background:#15382b}.review{color:var(--warn);background:#392b17}.fail,.probe_error{color:var(--fail);background:#402027}.pending{color:#bdafe7;background:#302542}.issue{font-size:12px;color:var(--muted);line-height:1.45;max-width:270px}.issue strong{display:block;color:#e9e5f6}.issue + .issue{margin-top:7px}.empty{padding:55px 20px;text-align:center;color:var(--muted);line-height:1.6}.bottom{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;font-size:12px;color:var(--muted);margin-top:19px;line-height:1.5}.bottom a{color:var(--accent)}.clear{background:none;color:var(--muted);padding:8px;border:0}.clear:hover{color:white}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.bar{height:3px;background:#2b2637;border-radius:5px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.note{font-size:12px;color:var(--muted);min-height:18px;margin-top:9px}.badge{display:inline-block;font-size:11px;color:#c6b7ef;background:#262034;padding:4px 7px;border-radius:5px;margin-left:6px}.file-input{display:none}@media(max-width:760px){.app{padding:18px}.hero{align-items:flex-start;flex-direction:column}.settings{grid-template-columns:1fr 1fr}.settings .field:first-child{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.local{display:none}.tablehead,.bottom{align-items:flex-start;flex-direction:column}.zone{padding:23px 10px}.actions{width:100%}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark">K.</div><div><strong>Kala Delivery QC</strong><small>Video Toolkit · Studio preview</small></div></div><div class="local">Local file processing</div></header>
+<div class="hero"><div><h1>Deliver with confidence.</h1><p>Check a batch of video exports before handoff. Catch delivery-format mismatches, review flagged clips and export an actionable quality-control report.</p></div><div class="actions"><button id="importBtn">Import CLI report</button><button id="csvBtn" disabled>Export CSV</button><button id="jsonBtn" class="primary" disabled>Export JSON</button></div></div>
+<section class="settings panel" aria-label="Delivery settings">
+<div class="field"><label for="project">Project / delivery name</label><input id="project" placeholder="e.g. Creator campaign — final batch"></div>
+<div class="field"><label for="preset">Delivery preset</label><select id="preset"><option value="vertical">Vertical · 1080 × 1920</option><option value="landscape">Landscape · 1920 × 1080</option><option value="square">Square · 1080 × 1080</option><option value="any">Any dimensions</option></select></div>
+<div class="field"><label for="maxDuration">Maximum duration (seconds)</label><input id="maxDuration" type="number" min="0" step="1" placeholder="No maximum"></div>
+</section>
+<section id="dropZone" class="zone" aria-label="Add local video files">
+<div class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></div>
+<strong>Drop your final video exports</strong><small>MP4, MOV, WebM and other formats supported by your browser. Your media stays on this device. Browser checks cover duration and display resolution; import a CLI report for deeper codec, FPS and audio-stream analysis.</small>
+<button class="primary" id="addBtn">Choose video files</button></section>
+<input type="file" id="fileInput" class="file-input" accept="video/*,.mov,.mkv,.avi,.m4v,.webm,.mp4" multiple>
+<input type="file" id="reportInput" class="file-input" accept=".json,application/json">
+<div class="stats"><div class="panel stat"><span>Files in batch</span><b id="total">0</b></div><div class="panel stat"><span>Passed</span><b class="good" id="passCount">0</b></div><div class="panel stat"><span>Needs review</span><b class="attention" id="reviewCount">0</b></div><div class="panel stat"><span>Failed / unreadable</span><b class="bad" id="failCount">0</b></div></div>
+<div class="tablehead"><h2>Delivery checklist <span id="scope" class="badge">Browser + CLI</span></h2><div class="filters" id="filters"><button class="active" data-filter="all">All files</button><button data-filter="pass">Passed</button><button data-filter="review">Review</button><button data-filter="fail">Failed</button><button id="clearBtn" class="clear">Clear batch</button></div></div>
+<div class="panel tablewrap"><table class="table" id="table"><thead><tr><th>Export</th><th>Status</th><th>Resolution</th><th>Duration</th><th>Checks & notes</th><th></th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty">No files added yet. Start with your final exports or import a CLI QA report.</div></div>
+<div class="bar" role="progressbar" aria-label="Files processed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+<div id="feedback" class="note" role="status" aria-live="polite"></div>
+<div class="bottom"><div>Pass indicates the available technical checks passed, not that a video is ready without human review. Browser checks do not assess FPS, codecs, sound quality, copyright, caption accuracy or visual quality.</div><div>Made for editors and creators · MIT licensed</div></div>
+</div>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const list = []; let filter = "all", nextId = 0;
+const presets = {vertical:[1080,1920],landscape:[1920,1080],square:[1080,1080],any:null};
+const statusLabels = {pass:"PASS",review:"REVIEW",fail:"FAIL",probe_error:"UNREADABLE",pending:"SCANNING"};
+function el(tag,text,className) {const x=document.createElement(tag); if(text!==undefined)x.textContent=String(text); if(className)x.className=className; return x;}
+const num = x => Number.isFinite(Number(x)) && Number(x)>0 ? Number(x):null;
+function browserChecks(item) {
+  if(item.processing) return {status:"pending",issues:[]};
+  if(item.error) return {status:"probe_error",issues:[{code:"UNREADABLE",message:item.error,severity:"error"}]};
+  const m=item.metadata, issues=[];
+  const flag=(severity,code,message)=>issues.push({severity,code,message});
+  const p=presets[$("preset").value], max=num($("maxDuration").value);
+  if(!m.width||!m.height) flag("error","NO_DIMENSIONS","No readable video dimensions.");
+  else if(p){
+    if(Math.abs((m.width/m.height)/(p[0]/p[1])-1)>.02)flag("error","ASPECT_RATIO","Display orientation does not match the delivery preset.");
+    if(m.width<p[0]||m.height<p[1])flag("warning","RESOLUTION","Export is below the chosen minimum resolution.");
+  }
+  if(!m.duration)flag("warning","DURATION_UNKNOWN","Could not read the video length.");
+  else if(max&&m.duration>max)flag("error","DURATION_LIMIT","Exceeds the chosen maximum duration.");
+  if(list.some(x=>x!==item&&x.name.toLowerCase()===item.name.toLowerCase()))flag("warning","DUPLICATE_NAME","Another export has the same filename.");
+  return {status:issues.some(i=>i.severity==="error")?"fail":issues.length?"review":"pass",issues};
+}
+function result(item){return item.source==="browser"?browserChecks(item):item.fixed;}
+function formatDuration(n){if(!n)return "—"; const t=Math.round(n); return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");}
+function fmtSize(n){return n? (n/1048576).toFixed(1)+" MB":"—";}
+function render() {
+ const mapped=list.map(item=>({item,...result(item)}));
+ $("total").textContent=list.length;
+ $("passCount").textContent=mapped.filter(x=>x.status==="pass").length;
+ $("reviewCount").textContent=mapped.filter(x=>x.status==="review").length;
+ $("failCount").textContent=mapped.filter(x=>["fail","probe_error"].includes(x.status)).length;
+ const done=mapped.filter(x=>x.status!=="pending").length, progress=list.length?Math.round(done/list.length*100):0;
+ $("progress").style.width=progress+"%"; $("progress").parentElement.setAttribute("aria-valuenow",String(progress));
+ $("feedback").textContent=list.length?done+" of "+list.length+" files processed. Imported CLI results retain their original checks and preset.":"";
+ $("jsonBtn").disabled=$("csvBtn").disabled=!list.length||done!==list.length;
+ const visible=mapped.filter(x=>filter==="all"||x.status===filter||(filter==="fail"&&x.status==="probe_error"));
+ $("rows").replaceChildren(); $("empty").style.display=visible.length?"none":"block";
+ $("empty").textContent=list.length?"No files match this filter.":"No files added yet. Start with your final exports or import a CLI QA report.";
+ for(const {item,status,issues} of visible){
+  const tr=el("tr"), m=item.metadata||{}, file=el("div",undefined,"file");
+  if(item.thumb){const img=el("img",undefined,"thumb"); img.src=item.thumb;img.alt="Video preview";file.append(img);}
+  else {const placeholder=el("div","▶","thumb");placeholder.style.cssText+=";display:grid;place-items:center;color:#aaa";file.append(placeholder);}
+  const text=el("div");text.append(el("span",item.name,"filename"),el("div",(item.source==="cli"?"CLI report":fmtSize(item.size))+(m.fps?" · "+m.fps+" fps":""),"sub"));file.append(text);
+  const td1=el("td");td1.append(file);const td2=el("td");td2.append(el("span",statusLabels[status]||status,"pill "+status));
+  const td3=el("td",m.width&&m.height?m.width+" × "+m.height:"—");
+  if(m.videoCodec)td3.append(el("div",m.videoCodec,"sub"));
+  const td4=el("td",formatDuration(m.duration)),td5=el("td");
+  if(status==="pending")td5.append(el("span","Reading video metadata…","issue"));
+  else if(!issues.length)td5.append(el("span",item.source==="browser"?"Available browser checks passed.":"CLI checks passed.","issue"));
+  else for(const i of issues){const d=el("div",undefined,"issue");d.append(el("strong",i.code),el("span",i.message));td5.append(d);}
+  const td6=el("td"), remove=el("button","Remove","clear");remove.setAttribute("aria-label","Remove "+item.name);remove.onclick=()=>{const idx=list.findIndex(x=>x.id===item.id);if(idx>=0)list.splice(idx,1);render();};td6.append(remove);
+  tr.append(td1,td2,td3,td4,td5,td6);$("rows").append(tr);
+ }
+}
+async function inspect(file,item){
+ const url=URL.createObjectURL(file), video=document.createElement("video");video.preload="metadata";video.muted=true;video.playsInline=true;
+ try {
+  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Metadata timed out.")),15000);
+    video.onloadedmetadata=()=>{clearTimeout(timer);resolve();};
+    video.onerror=()=>{clearTimeout(timer);reject(Error("Browser cannot read this file format. Import an FFprobe CLI report instead."));};
+    video.src=url;
+  });
+  item.metadata={width:num(video.videoWidth),height:num(video.videoHeight),duration:num(video.duration)};
+  if(item.metadata.width&&item.metadata.height&&item.metadata.duration){
+   try {
+    await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error("Preview timed out.")),3500);video.onseeked=()=>{clearTimeout(timer);resolve();};video.currentTime=Math.min(item.metadata.duration*.15,1);});
+    const canvas=document.createElement("canvas");canvas.width=160;canvas.height=Math.max(1,Math.round(160*video.videoHeight/video.videoWidth));
+    if(canvas.height<=900){canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);item.thumb=canvas.toDataURL("image/jpeg",.75);}
+   } catch {}
+  }
+ }catch(e){item.error=e.message;}finally{item.processing=false;video.removeAttribute("src");video.load();URL.revokeObjectURL(url);render();}
+}
+async function addFiles(files){
+ const entries=[...files].map(file=>({file,item:{id:++nextId,source:"browser",name:file.name,size:file.size,processing:true,metadata:{}}}));
+ list.push(...entries.map(x=>x.item));render();
+ // Sequential scanning keeps browser memory use under control for large batches.
+ for(const {file,item} of entries){if(list.includes(item))await inspect(file,item);}
+}
+async function importReport(file){
+ try{
+ const raw=JSON.parse(await file.text()); if(!Array.isArray(raw.reports))throw Error("Expected the Kala CLI report format.");
+ for(const entry of raw.reports){
+  const path=typeof entry.path==="string"?entry.path:typeof entry.name==="string"?entry.name:"Unnamed export";
+  const name=path.split(/[\\/]/).pop()||"Unnamed export";
+  const status=["pass","review","fail","probe_error"].includes(entry.status)?entry.status:"review";
+  const issues=Array.isArray(entry.issues)?entry.issues.slice(0,50).map(i=>({code:String(i.code||"CHECK"),severity:String(i.severity||"warning"),message:String(i.message||"Review this check.")})):entry.error?[{code:"PROBE_ERROR",severity:"error",message:String(entry.error)}]:[];
+  list.push({id:++nextId,source:"cli",name,metadata:entry.metadata&&typeof entry.metadata==="object"?entry.metadata:{},fixed:{status,issues},profile:entry.profile||"imported"});
+ }
+ render(); $("feedback").textContent="Imported "+raw.reports.length+" CLI report entries. Local file paths are not included in Studio exports.";
+ }catch(e){$("feedback").textContent="Could not import report: "+e.message;}
+}
+function exportRows(){
+ return list.map(item=>({name:item.name,source:item.source,profile:item.profile||$("preset").value,metadata:item.metadata,...result(item)}));
+}
+function download(name,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=el("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function csvCell(value){let s=String(value??""); if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+$("jsonBtn").onclick=()=>download("kala-delivery-report.json",JSON.stringify({version:"0.2",project:$("project").value,preset:$("preset").value,createdAt:new Date().toISOString(),reports:exportRows()},null,2),"application/json");
+$("csvBtn").onclick=()=>{const records=[["File","Source","Status","Profile","Width","Height","Duration seconds","FPS","Issues"],...exportRows().map(r=>[r.name,r.source,r.status,r.profile,r.metadata?.width,r.metadata?.height,r.metadata?.duration,r.metadata?.fps,r.issues.map(i=>i.code+": "+i.message).join("; ")])];download("kala-delivery-report.csv",records.map(row=>row.map(csvCell).join(",")).join("\n"),"text/csv");};
+$("addBtn").onclick=()=>$("fileInput").click();$("fileInput").onchange=e=>{addFiles(e.target.files);e.target.value="";};
+$("importBtn").onclick=()=>$("reportInput").click();$("reportInput").onchange=e=>{if(e.target.files[0])importReport(e.target.files[0]);e.target.value="";};
+const zone=$("dropZone");zone.ondragover=e=>{e.preventDefault();zone.classList.add("over");};zone.ondragleave=()=>zone.classList.remove("over");zone.ondrop=e=>{e.preventDefault();zone.classList.remove("over");addFiles(e.dataTransfer.files);};
+$("preset").onchange=render;$("maxDuration").oninput=render;$("clearBtn").onclick=()=>{list.splice(0);render();};
+$("filters").onclick=e=>{if(!e.target.dataset.filter)return;filter=e.target.dataset.filter;for(const b of $("filters").querySelectorAll("[data-filter]"))b.classList.toggle("active",b.dataset.filter===filter);render();};
+render();
+})();
+</script>
+</body>
+</html>
